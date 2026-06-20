@@ -1,0 +1,27 @@
+CREATE USER rag_dev IDENTIFIED BY "StrongPassword123!"
+DEFAULT TABLESPACE USERS
+QUOTA UNLIMITED ON USERS;
+
+GRANT CREATE SESSION TO rag_dev;
+
+GRANT CREATE TABLE TO rag_dev;
+GRANT CREATE VIEW TO rag_dev;
+GRANT CREATE PROCEDURE TO rag_dev;
+GRANT CREATE SEQUENCE TO rag_dev;
+GRANT CREATE TYPE TO rag_dev;
+GRANT CREATE MINING MODEL TO rag_dev;
+
+GRANT EXECUTE ON DBMS_VECTOR TO rag_dev;
+GRANT EXECUTE ON DBMS_VECTOR_CHAIN TO rag_dev;
+
+show user;
+
+SELECT owner, object_name
+FROM dba_objects
+WHERE object_name IN ('DBMS_VECTOR', 'DBMS_VECTOR_CHAIN');
+
+SELECT username
+FROM dba_users
+WHERE username = 'RAG_DEV';
+
+select * from rag_dev.medical_pdf_chunks;
